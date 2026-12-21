@@ -1,5 +1,5 @@
 // 每次更新網頁內容，就把版本號 +1（例如 v5、v6），手機才會抓到新版
-const CACHE = 'sapporo-v18';
+const CACHE = 'sapporo-v24';
 const CORE = ['./', './index.html', './manifest.webmanifest', './firebase-config.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 

@@ -92,9 +92,10 @@ section{margin-bottom:44px}
 .tab[aria-selected="true"] .w{color:var(--ink)}
 .tab:active{transform:scale(.94)}
 
-.day-head{display:grid;grid-template-columns:1fr 128px;gap:12px;align-items:center;padding:14px 14px 14px 16px;background:var(--cl);margin-bottom:22px}
+.day-head{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:12px;align-items:center;padding:14px 14px 14px 16px;background:var(--cl);margin-bottom:22px}
 .day-head h3{font-weight:400;font-size:1.25rem;line-height:1.4;margin:6px 0 8px}
 .day-head .meta{display:flex;flex-wrap:wrap;gap:6px}
+.day-head .meta .pill{white-space:normal;max-width:100%}
 .day-head svg{width:128px;height:96px}
 .tip{grid-column:1/-1;background:var(--card);border:2.5px dashed var(--ink);border-radius:14px;padding:8px 12px;font-size:.88rem}
 
@@ -240,6 +241,8 @@ svg .float{animation:float 4s ease-in-out infinite}
 svg .drift{animation:drift 14s ease-in-out infinite alternate}
 svg .drift2{animation:drift 18s ease-in-out infinite alternate-reverse}
 svg .ride{animation:ride 9s ease-in-out infinite alternate}
+svg .climb{animation:climb 9s ease-in-out infinite alternate}
+@keyframes climb{from{transform:translate(-40px,32px)}to{transform:translate(60px,-48px)}}
 svg .swing{animation:swing 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
 svg .waddle{animation:waddle 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 svg .steam{animation:steam 2.4s ease-in-out infinite}
@@ -261,7 +264,7 @@ svg .flake{animation:fall linear infinite}
   .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center}
   .hero-art{grid-row:span 2}
   .hero-text{margin:0;text-align:left}
-  .day-head{grid-template-columns:1fr 160px}
+  .day-head{grid-template-columns:minmax(0,1fr) 160px}
   .day-head svg{width:160px;height:120px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -292,69 +295,34 @@ svg .flake{animation:fall linear infinite}
   <!-- ========== HOME ========== -->
   <section id="home" class="hero on">
     <div class="card hero-art">
-      <svg viewBox="0 0 400 270" role="img" aria-label="插圖：藻岩山纜車、札幌時計台、飛機與雪地裡的小企鵝">
-        <g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <rect width="400" height="270" fill="#E5F2F8" stroke="none"/>
-          <circle cx="336" cy="54" r="22" fill="#F6D27A"/>
-          <g class="drift"><path d="M28 74a12 12 0 0 1 4-23a16 16 0 0 1 28-8a14 14 0 0 1 26 6a12 12 0 0 1 12 25z" fill="#fff"/></g>
-          <g class="drift2"><path d="M236 46a10 10 0 0 1 3-19a13 13 0 0 1 23-6a11 11 0 0 1 21 5a10 10 0 0 1 9 20z" fill="#fff"/></g>
-          <!-- plane -->
-          <g transform="translate(150 28)">
-            <g class="float">
-              <path d="M-40 14h-26M-34 22h-16" fill="none" stroke-dasharray="2 7"/>
-              <path d="M26 14L34 0H40L37 14" fill="#A8D3E6"/>
-              <path d="M0 14Q0 6 9 6H48Q60 6 62 14Q60 22 48 22H9Q0 22 0 14Z" fill="#fff"/>
-              <path d="M4 9L0 -4H8L16 7" fill="#F2A497"/>
-              <path d="M24 15L34 30H41L37 15Z" fill="#A8D3E6"/>
-              <path d="M53 10.5q4 0 5 3.5h-6z" fill="#A8D3E6" stroke-width="2"/>
-              <g fill="#3E3A39" stroke="none"><circle cx="20" cy="12" r="1.8"/><circle cx="28" cy="12" r="1.8"/><circle cx="36" cy="12" r="1.8"/><circle cx="44" cy="12" r="1.8"/></g>
-            </g>
-          </g>
-          <!-- mountains (藻岩山) -->
-          <path d="M-10 214L110 78L150 106L190 88L310 214Z" fill="#B9DAA5"/>
-          <path d="M110 78L81 110L93 104L105 113L119 103L131 111L143 101Z" fill="#fff"/>
-          <path d="M190 88L161 103L173 101L183 109L196 100L208 106Z" fill="#fff"/>
-          <!-- ropeway -->
-          <path d="M8 206L112 74" fill="none"/>
-          <path d="M22 214V190M17 192h10" fill="none"/>
-          <g class="ride">
-            <g class="swing">
-              <path d="M40 165v10" fill="none"/>
-              <rect x="28" y="175" width="24" height="21" rx="6" fill="#F2A497"/>
-              <rect x="32" y="179" width="16" height="7" rx="2" fill="#fff" stroke-width="2.4"/>
-            </g>
-          </g>
-          <!-- ground -->
-          <path d="M0 210Q100 190 200 205T400 198V270H0Z" fill="#fff"/>
-          <!-- trees -->
-          <g transform="translate(236 206)"><path d="M0 -50L-16 -16H16Z" fill="#B9DAA5"/><path d="M0 -36L-20 0H20Z" fill="#B9DAA5"/><path d="M0 -50L-7 -36L0 -40L7 -36Z" fill="#fff" stroke-width="2.4"/><path d="M-3 0v8h6V0" fill="#F6D27A"/></g>
-          <g transform="translate(266 214) scale(.7)"><path d="M0 -50L-16 -16H16Z" fill="#B9DAA5"/><path d="M0 -36L-20 0H20Z" fill="#B9DAA5"/><path d="M-3 0v8h6V0" fill="#F6D27A"/></g>
-          <!-- 時計台 -->
-          <rect x="318" y="114" width="26" height="46" fill="#fff"/>
-          <path d="M313 118L331 94L349 118Z" fill="#F2A497"/>
-          <path d="M331 94V82l9 3-9 3" fill="#F6D27A" stroke-width="2.4"/>
-          <circle cx="331" cy="134" r="9" fill="#F6D27A"/>
-          <path d="M331 134v-5M331 134h4" stroke-width="2.4"/>
-          <rect x="292" y="174" width="78" height="44" fill="#fff"/>
-          <path d="M284 176L331 148L378 176Z" fill="#F2A497"/>
-          <rect x="300" y="184" width="11" height="14" rx="2" fill="#A8D3E6" stroke-width="2.4"/>
-          <rect x="351" y="184" width="11" height="14" rx="2" fill="#A8D3E6" stroke-width="2.4"/>
-          <path d="M323 218v-20h16v20" fill="#F6D27A"/>
-          <path d="M276 222q50 -10 110 -4" fill="none"/>
-          <!-- penguin -->
-          <g transform="translate(176 200)">
-            <g class="waddle">
-              <ellipse cx="0" cy="0" rx="13" ry="17" fill="#3E3A39"/>
-              <ellipse cx="0" cy="4" rx="8.5" ry="11.5" fill="#fff" stroke="none"/>
-              <circle cx="-4" cy="-7" r="1.8" fill="#fff" stroke="none"/><circle cx="4" cy="-7" r="1.8" fill="#fff" stroke="none"/>
-              <path d="M-3 -3h6l-3 4z" fill="#F6D27A" stroke-width="1.8"/>
-              <ellipse cx="-5" cy="17" rx="4" ry="2" fill="#F6D27A" stroke-width="2"/><ellipse cx="5" cy="17" rx="4" ry="2" fill="#F6D27A" stroke-width="2"/>
-              <circle cx="-6" cy="-1" r="2" fill="#F2A497" stroke="none"/><circle cx="6" cy="-1" r="2" fill="#F2A497" stroke="none"/>
-            </g>
-          </g>
-          <g id="snow" stroke-width="1.6"></g>
-        </g>
-      </svg>
+      <svg viewBox="0 0 400 270" role="img" aria-label="插圖：藻岩山纜車、北海道神宮鳥居、飛機、企鵝和小雪人"><g stroke="#3E3A39" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+  <rect width="400" height="270" fill="#E5F2F8" stroke="none"/>
+  <g class="drift"><path d="M58 70q0-14 16-14q4-12 20-12q16 0 20 12q14 0 14 14z" fill="#FFFFFF" stroke-width="3"/></g>
+  <g transform="translate(262 26)"><path d="M0 10H44Q52 10 52 15Q52 20 44 20H6Z" fill="#FFFFFF" stroke-width="3"/><path d="M18 10L10 0H16L28 10M18 20L12 30H18L30 20M2 10L-2 3H4L10 10" fill="#F2A497" stroke-width="2.6"/><path d="M28 14H36M40 14H44" fill="none" stroke="#A8D3E6" stroke-width="3"/></g>
+  <path d="M24 200Q100 150 176 90Q200 76 224 90Q300 140 372 200Z" fill="#B9DAA5"/>
+  <path d="M168 96Q200 72 232 96L224 102L214 97L204 105L194 98L184 104L176 99Z" fill="#FFFFFF" stroke-width="2.6"/>
+  <g fill="none" stroke-width="2"><path d="M120 150l4-6 4 6M244 128l4-6 4 6M270 150l4-6 4 6M150 128l4-6 4 6M300 170l4-6 4 6M220 150l4-6 4 6"/></g>
+  <g stroke-width="2.2" fill="none"><path d="M196 86V54M190 86L196 64L202 86M192 74H200"/><path d="M214 90V62M209 90L214 70L219 90M210 80H218"/></g>
+  <g fill="#F2A497" stroke-width="2"><circle cx="196" cy="52" r="3"/><circle cx="214" cy="60" r="3"/></g>
+  <path d="M40 186L170 82" fill="none" stroke-width="2.4"/>
+  <rect x="160" y="74" width="20" height="14" rx="2" fill="#F6D27A" stroke-width="2.6"/>
+  <rect x="26" y="180" width="22" height="16" rx="2" fill="#F6D27A" stroke-width="2.6"/>
+  <g transform="translate(95 142)"><g class="climb"><g class="swing"><path d="M0 0V8" fill="none" stroke-width="2.2"/><rect x="-11" y="8" width="22" height="17" rx="5" fill="#F2A497"/><rect x="-7" y="12" width="14" height="6" rx="2" fill="#FFFFFF" stroke-width="2"/></g></g></g>
+  <path d="M-4 200Q120 180 220 196T404 192V274H-4Z" fill="#FFFFFF"/>
+  <g transform="translate(336 236) scale(.88)">
+    <rect x="-30" y="-58" width="9" height="58" fill="#F2A497"/>
+    <rect x="21" y="-58" width="9" height="58" fill="#F2A497"/>
+    <rect x="-32" y="-4" width="13" height="7" rx="2" fill="#3E3A39"/>
+    <rect x="19" y="-4" width="13" height="7" rx="2" fill="#3E3A39"/>
+    <rect x="-40" y="-46" width="80" height="8" fill="#F2A497"/>
+    <rect x="-7" y="-60" width="14" height="14" fill="#F6D27A"/>
+    <path d="M-52 -66Q0 -76 52 -66L47 -57Q0 -65 -47 -57Z" fill="#F2A497"/>
+    <path d="M-51 -67Q0 -82 51 -67Q41 -74 22 -74Q0 -76 -22 -74Q-41 -74 -51 -67Z" fill="#FFFFFF"/>
+  </g>
+  <g transform="translate(108 214)"><g class="waddle"><ellipse cx="0" cy="0" rx="17" ry="22" fill="#3E3A39"/><ellipse cx="0" cy="5" rx="11" ry="15" fill="#fff" stroke="none"/><circle cx="-5" cy="-9" r="2.2" fill="#fff" stroke="none"/><circle cx="5" cy="-9" r="2.2" fill="#fff" stroke="none"/><path d="M-4 -4h8l-4 5z" fill="#F6D27A" stroke-width="2"/><circle cx="-8" cy="-1" r="2.6" fill="#F2A497" stroke="none"/><circle cx="8" cy="-1" r="2.6" fill="#F2A497" stroke="none"/><ellipse cx="-6" cy="22" rx="5" ry="2.6" fill="#F6D27A" stroke-width="2"/><ellipse cx="6" cy="22" rx="5" ry="2.6" fill="#F6D27A" stroke-width="2"/></g></g>
+  <g transform="translate(160 224)"><circle cx="0" cy="12" r="13" fill="#FFFFFF"/><circle cx="0" cy="-8" r="10" fill="#FFFFFF"/><path d="M-6 -17H6V-25H-6ZM-11 -17H11" fill="#F6D27A" stroke-width="2.6"/><path d="M-8 1Q0 6 8 1" fill="none" stroke="#F2A497" stroke-width="4"/><g fill="#3E3A39" stroke="none"><circle cx="-3.5" cy="-9" r="1.6"/><circle cx="3.5" cy="-9" r="1.6"/></g></g>
+  <g fill="#FFFFFF" stroke-width="2" class="herosnow"><circle class="snow" style="animation-delay:-0.0s" cx="30" cy="40" r="3.5"/><circle class="snow" style="animation-delay:-0.7s" cx="96" cy="110" r="3"/><circle class="snow" style="animation-delay:-1.4s" cx="250" cy="70" r="3.5"/><circle class="snow" style="animation-delay:-2.1s" cx="372" cy="100" r="3"/><circle class="snow" style="animation-delay:-2.8s" cx="320" cy="90" r="3"/><circle class="snow" style="animation-delay:-3.5s" cx="40" cy="150" r="3.5"/><circle class="snow" style="animation-delay:-4.2s" cx="212" cy="24" r="3"/><circle class="snow" style="animation-delay:-4.9s" cx="372" cy="24" r="3"/><circle class="snow" style="animation-delay:-5.6s" cx="130" cy="40" r="2.6"/><circle class="snow" style="animation-delay:-6.3s" cx="60" cy="96" r="2.6"/><circle class="snow" style="animation-delay:-7.0s" cx="330" cy="72" r="2.6"/><circle class="snow" style="animation-delay:-7.7s" cx="282" cy="110" r="2.6"/></g>
+</g></svg>
     </div>
 
     <div class="hero-text">
@@ -382,7 +350,7 @@ svg .flake{animation:fall linear infinite}
       航班資訊
     </h2>
     <div class="card flight">
-      <div class="flight-top go"><b>去程　JX318</b><span class="pill">12/23（三）</span></div>
+      <div class="flight-top go"><b>去程　星宇航空 JX318</b><span class="pill">12/23（三）</span></div>
       <div class="route">
         <div class="port"><div class="code">RMQ</div><div class="tm">10:20</div><div class="nm">臺中國際機場<br>第 2 航廈</div></div>
         <svg viewBox="0 0 96 56" aria-hidden="true">
@@ -399,7 +367,7 @@ svg .flake{animation:fall linear infinite}
       </div>
     </div>
     <div class="card flight">
-      <div class="flight-top"><b>回程　JX319</b><span class="pill">12/28（一）</span></div>
+      <div class="flight-top"><b>回程　星宇航空 JX319</b><span class="pill">12/28（一）</span></div>
       <div class="route">
         <div class="port"><div class="code">CTS</div><div class="tm">16:00</div><div class="nm">新千歲機場<br>國際線航廈</div></div>
         <svg viewBox="0 0 96 56" aria-hidden="true">
@@ -438,8 +406,8 @@ svg .flake{animation:fall linear infinite}
       <div class="hotel-art">
         <svg viewBox="0 0 400 150" aria-hidden="true">
           <g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-            <g class="drift"><path d="M40 52a10 10 0 0 1 3-19a13 13 0 0 1 23-6a11 11 0 0 1 21 5a10 10 0 0 1 9 20z" fill="#fff"/></g>
-            <g class="twinkle"><path d="M320 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#F6D27A" stroke-width="2.4"/></g>
+            <g class="drift"><path transform="translate(240 0)" d="M40 52a10 10 0 0 1 3-19a13 13 0 0 1 23-6a11 11 0 0 1 21 5a10 10 0 0 1 9 20z" fill="#fff"/></g>
+            <g class="twinkle"><path d="M366 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#F6D27A" stroke-width="2.4"/></g>
             <rect x="140" y="26" width="120" height="114" rx="6" fill="#fff"/>
             <rect x="150" y="16" width="100" height="16" rx="5" fill="#A8D3E6"/>
             <g fill="#F6D27A" stroke-width="2.4">
@@ -449,10 +417,20 @@ svg .flake{animation:fall linear infinite}
             </g>
             <path d="M184 140v-22q16-10 32 0v22" fill="#F2A497"/>
             <path d="M0 140h400" fill="none"/>
-            <path d="M60 140v-26M48 124h24" fill="none"/>
-            <g transform="translate(96 140)"><path d="M0 -40L-14 -12H14Z" fill="#B9DAA5"/><path d="M0 -28L-18 0H18Z" fill="#B9DAA5"/></g>
-            <g transform="translate(310 140)"><path d="M0 -40L-14 -12H14Z" fill="#B9DAA5"/><path d="M0 -28L-18 0H18Z" fill="#B9DAA5"/></g>
-            <g transform="translate(350 128)"><circle cx="0" cy="-14" r="8" fill="#fff"/><circle cx="0" cy="0" r="11" fill="#fff"/><circle cx="-3" cy="-15" r="1.2" fill="#3E3A39" stroke="none"/><circle cx="3" cy="-15" r="1.2" fill="#3E3A39" stroke="none"/><path d="M-8 -7h16" stroke="#F2A497" stroke-width="3.5"/></g>
+            <g transform="translate(84 0)">
+              <path d="M0 4V20" fill="none" stroke-width="2.4"/>
+              <path d="M-5 38L-3 20H3L5 38Z" fill="#F2A497" stroke-width="2.4"/>
+              <path d="M-12 38H12L10 46H-10Z" fill="#FFFFFF" stroke-width="2.4"/>
+              <path d="M-9 46L-14 104H14L9 46Z" fill="#F2A497" stroke-width="2.6"/>
+              <path d="M-9 56L9 64M9 56L-9 64M-11 74L11 84M11 74L-11 84M-12 92L12 100M12 92L-12 100" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+              <rect x="-11" y="62" width="22" height="10" rx="1.5" fill="#3E3A39" stroke-width="2"/>
+              <path d="M-6 67h4M1 67h5" fill="none" stroke="#F6D27A" stroke-width="2.4"/>
+              <path d="M-26 104H26L22 120H-22Z" fill="#7FB89A" stroke-width="2.6"/>
+              <path d="M-22 112H22" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M-18 120L-26 140M18 120L26 140M-18 120L0 134L18 120" fill="none" stroke="#F2A497" stroke-width="3.4"/>
+            </g>
+            <g fill="#fff" stroke-width="2"><circle cx="30" cy="80" r="2.6"/><circle cx="120" cy="24" r="2.6"/><circle cx="290" cy="70" r="2.6"/><circle cx="370" cy="40" r="2.6"/><circle cx="330" cy="96" r="2.6"/></g>
+            <g transform="translate(320 128)"><circle cx="0" cy="-14" r="8" fill="#fff"/><circle cx="0" cy="0" r="11" fill="#fff"/><circle cx="-3" cy="-15" r="1.2" fill="#3E3A39" stroke="none"/><circle cx="3" cy="-15" r="1.2" fill="#3E3A39" stroke="none"/><path d="M-8 -7h16" stroke="#F2A497" stroke-width="3.5"/></g>
           </g>
         </svg>
       </div>
@@ -535,9 +513,10 @@ const ILLUS = {
   penguin:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
     <path d="M3 92Q80 78 157 90V100Q157 117 140 117H20Q3 117 3 100Z" fill="#E5F2F8"/>
-    <g transform="translate(112 92)"><path d="M0 -66L-13 -40H13Z" fill="#B9DAA5"/><path d="M0 -52L-19 -22H19Z" fill="#B9DAA5"/><path d="M0 -36L-24 0H24Z" fill="#B9DAA5"/><path d="M-3 0v8h6V0" fill="#F6D27A"/></g>
+    <path d="M98 90Q112 84 126 90" fill="none" stroke-width="2.4"/>
+    <path d="M110 92V80H114V92Z" fill="#A0703A" stroke-width="2.4"/>
+    <path d="M112 18 L105.7 25.6 L109.2 24.6 L103.3 33.1 L108.1 32.1 L101.1 40.7 L107.1 39.7 L99.1 48.2 L106.2 47.2 L97.1 55.8 L105.3 54.8 L95.3 63.3 L104.5 62.3 L93.5 70.9 L103.7 69.9 L91.7 78.4 L102.9 77.4 L90.0 86.0 L102.1 85.0 L121.9 85.0 L134.0 86.0 L121.1 77.4 L132.3 78.4 L120.3 69.9 L130.5 70.9 L119.5 62.3 L128.7 63.3 L118.7 54.8 L126.9 55.8 L117.8 47.2 L124.9 48.2 L116.9 39.7 L122.9 40.7 L115.9 32.1 L120.7 33.1 L114.8 24.6 L118.3 25.6 Z" fill="#8FBF8A"/>
     <g class="twinkle"><path d="M112 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F6D27A" stroke-width="2"/></g>
-    <g fill="#FFFFFF" stroke-width="2.2"><path d="M100 26q5-4 12-4q7 0 12 4q-6 2-12 1q-6 1-12-1z"/><path d="M95 42q8-4 17-4q9 0 17 4q-8 2-17 1q-9 1-17-1z"/><path d="M90 58q11-4 22-4q11 0 22 4q-11 2-22 1q-11 1-22-1z"/></g>
     <g fill="#FFFFFF" stroke-width="2"><circle cx="20" cy="96" r="3"/><circle cx="146" cy="94" r="3"/></g>
     <g fill="#FFFFFF" stroke-width="1.8"><circle class="snow" style="animation-delay:-0s" cx="18" cy="14" r="3.2"/><circle class="snow" style="animation-delay:-2.2s" cx="40" cy="12" r="2.6"/><circle class="snow" style="animation-delay:-4.1s" cx="64" cy="16" r="2.6"/><circle class="snow" style="animation-delay:-1.2s" cx="84" cy="12" r="3.2"/><circle class="snow" style="animation-delay:-3.2s" cx="140" cy="14" r="2.6"/><circle class="snow" style="animation-delay:-0.6s" cx="150" cy="26" r="2.6"/><circle class="snow" style="animation-delay:-5s" cx="28" cy="30" r="3.2"/><circle class="snow" style="animation-delay:-2.8s" cx="96" cy="20" r="2.6"/><circle class="snow" style="animation-delay:-4.6s" cx="130" cy="40" r="2.6"/><circle class="snow" style="animation-delay:-1.8s" cx="10" cy="44" r="3.2"/><circle class="snow" style="animation-delay:-0.3s" cx="76" cy="40" r="2.6"/><circle class="snow" style="animation-delay:-3.7s" cx="56" cy="26" r="2.6"/></g>
     <g transform="translate(50 80)"><g class="waddle">
@@ -654,27 +633,31 @@ const ILLUS = {
     </g></svg>`,
   shop:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
-    <path d="M3 92Q80 82 157 92V100Q157 117 140 117H20Q3 117 3 100Z" fill="#E5F2F8"/>
-    <g class="twinkle"><path d="M24 22l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#F6D27A" stroke-width="2"/></g>
-    <g fill="#fff" stroke-width="1.8"><circle cx="128" cy="20" r="2.5"/><circle cx="142" cy="46" r="2.5"/><circle cx="16" cy="58" r="2.5"/></g>
+    <path d="M3 30Q80 -6 157 30" fill="none" stroke-width="2.4"/>
+    <path d="M40 16L44 30M80 7V24M120 16L116 30" fill="none" stroke-width="2"/>
+    <path d="M3 30H157" fill="none" stroke-width="2.4"/>
+    <rect x="3" y="30" width="24" height="70" fill="#FFF6E3" stroke-width="2.6"/>
+    <rect x="133" y="30" width="24" height="70" fill="#FFF6E3" stroke-width="2.6"/>
+    <rect x="8" y="44" width="14" height="10" rx="2" fill="#A8D3E6" stroke-width="2"/>
+    <rect x="138" y="44" width="14" height="10" rx="2" fill="#F6D27A" stroke-width="2"/>
+    <rect x="8" y="70" width="14" height="30" fill="#B9DAA5" stroke-width="2"/>
+    <rect x="138" y="70" width="14" height="30" fill="#F2A497" stroke-width="2"/>
+    <g fill="none" stroke-width="3.2">
+      <path d="M33 30v20" stroke="#F2A497"/><path d="M38 30v28" stroke="#F6B8AE"/><path d="M43 30v22" stroke="#A8D3E6"/><path d="M48 30v30" stroke="#F2A497"/><path d="M53 30v18" stroke="#B9DAA5"/>
+      <path d="M107 30v18" stroke="#B9DAA5"/><path d="M112 30v30" stroke="#A8D3E6"/><path d="M117 30v22" stroke="#F6B8AE"/><path d="M122 30v28" stroke="#F2A497"/><path d="M127 30v20" stroke="#F6D27A"/>
+    </g>
+    <path d="M30 30h26M104 30h26" fill="none" stroke-width="2.4"/>
+    <path d="M80 30V38" fill="none" stroke-width="2.4"/>
     <g class="float">
-      <path d="M56 46Q56 14 70 14Q84 14 84 46" fill="none"/>
-      <g transform="translate(0 9)">
-      <rect x="53" y="30" width="9" height="16" rx="1.5" fill="#F6D27A" stroke-width="2.4"/>
-      <path d="M54 30V24Q54 19 58 17L61 19V30Z" fill="#F2A497" stroke-width="2.4"/>
-      <rect x="70" y="32" width="13" height="18" rx="3" fill="#A8D3E6" stroke-width="2.4"/>
-      <path d="M73 32V27H80V32M76.5 27V22H84" fill="none" stroke-width="2.4"/>
-      </g>
-      <path d="M46 46H94L98 96H42Z" fill="#F2A497"/>
-      <path d="M45 56H95" fill="none" stroke-width="2"/>
-      <path d="M70 68l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#FFFFFF" stroke-width="2"/>
+      <rect x="70" y="36" width="20" height="5" rx="2" fill="#3E3A39"/>
+      <ellipse cx="80" cy="58" rx="22" ry="18" fill="#FFFFFF"/>
+      <path d="M62 50Q80 46 98 50M60 58H100M62 66Q80 70 98 66" fill="none" stroke="#E5E1DC" stroke-width="1.6"/>
+      <rect x="70" y="75" width="20" height="5" rx="2" fill="#3E3A39"/>
+      <text x="80" y="66" text-anchor="middle" font-size="22" font-weight="700" fill="#E0605A" stroke="none" font-family="'Noto Serif TC','Noto Serif JP','Hiragino Mincho ProN','PingFang TC','Microsoft JhengHei',serif">狸</text>
     </g>
-    <g transform="translate(104 70)">
-      <path d="M2 24V10Q2 4 8 4H16Q20 12 30 14Q42 16 42 24Z" fill="#FFFFFF"/>
-      <path d="M2 24H42V27Q42 29 40 29H4Q2 29 2 27Z" fill="#F6D27A" stroke-width="2.4"/>
-      <path d="M16 4Q14 14 2 16" fill="none" stroke="#F2A497" stroke-width="3"/>
-      <path d="M19 9l-4 3M23 11l-4 3M27 13l-4 3" fill="none" stroke-width="2"/>
-    </g>
+    <path d="M27 100L60 88H100L133 100" fill="none" stroke-width="2"/>
+    <path d="M3 100H157V100Q157 117 140 117H20Q3 117 3 100Z" fill="#E8DDD0"/>
+    <path d="M80 88V100M66 92L62 100M94 92L98 100" fill="none" stroke-width="1.6"/>
     </g></svg>`,
   daibutsu:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
@@ -753,7 +736,7 @@ const DAYS = [
     title:'搭 JX318 抵達新千歲，入住札幌',
     meta:['<span class="pill">10:20 臺中起飛</span>','<span class="pill">15:00 抵達</span>','<span class="pill">晚餐 20:15 已預約</span>'],
     items:[
-      {t:'10:20', h:'JX318 起飛', d:['臺中國際機場第 2 航廈','Airbus A321neo，經濟艙'], mv:['plane','RMQ → CTS，約 3 小時 40 分']},
+      {t:'10:20', h:'星宇航空 JX318 起飛', d:['臺中國際機場第 2 航廈','Airbus A321neo，經濟艙'], mv:['plane','RMQ → CTS，約 3 小時 40 分']},
       {t:'15:00', h:'抵達新千歲機場國際線航廈', d:['日本時間，比台灣快 1 小時','入境、領行李後，跟著「JR」標示走到國內線航廈地下 1 樓的 JR 新千歲機場站'], mv:[['walk','國際線航廈 → JR 新千歲機場站，約 10 分鐘'],['train','JR 快速 Airport 往札幌，約 37 分鐘，¥1,230']]},
       {t:'', h:'入住京急 EX Hotel 札幌', d:['在 JR 札幌站下車，從西剪票口往北口出站，步行約 1 分鐘到飯店','快速 Airport 約 12 分鐘一班，可以刷 Suica 等交通 IC 卡','住宿 12/23–12/28，共 5 晚']},
       {t:'', h:'札幌慕尼黑聖誕市集', tags:['must'], via:['walk','約 10 分鐘'], d:['從飯店走地下步道「チ・カ・ホ」，札幌站往南直通大通站，全程室內有暖氣','大通公園 1、2 丁目','營業時間 11:00–21:00（最後點餐 20:45）','熱紅酒、小吃淺嚐就好，留胃給晚餐']},
@@ -851,7 +834,7 @@ const DAYS = [
       {t:'11:00–12:15', h:'Bit Better・漢堡排午餐', map:['Bit Better','Bit Better ビットベター 札幌市中央区宮の森1条10-3-23'], via:['walk','北海道神宮 → Bit Better，約 5 分鐘'], d:['漢堡排專門店，肉排用洞爺湖和牛加北海道豬肉','札幌市中央區宮の森 1 條 10-3-23 ヒルズラボ 2F','午餐 11:00–15:00（最後點餐 14:30），週三公休','電話 011-215-4405']},
       {t:'12:30–12:50', h:'飯店領取行李', via:['taxi','Bit Better → 飯店，約 15 分鐘'], d:['京急 EX Hotel 札幌']},
       {t:'13:40–16:00', h:'辦理報到、安檢、出境及登機', via:['train','快速 Airport 約 37 分鐘'], d:['13:00 從 JR 札幌站搭到新千歲機場站','約 13:40 抵達機場，離起飛還有約 2 小時 20 分']},
-      {t:'16:00', h:'JX319 新千歲機場起飛', d:['搭乘回台班機'], mv:['plane','CTS → RMQ，約 4 小時 55 分']},
+      {t:'16:00', h:'星宇航空 JX319 新千歲機場起飛', d:['搭乘回台班機'], mv:['plane','CTS → RMQ，約 4 小時 55 分']},
       {t:'19:55', h:'抵達臺中國際機場第 2 航廈', d:['結束愉快的北海道之旅！']}
     ]
   }
