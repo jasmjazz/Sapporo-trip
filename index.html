@@ -135,6 +135,18 @@ main > section.on.enter{animation:pop .45s var(--pop) both}
 .infobox b{font-weight:400;display:block;margin-bottom:2px}
 .hotel-body h3 .maplink,.ti h4 .maplink{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--coral)}
 .infobox a{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--coral)}
+.infobox .sub{border-top:2px dashed var(--ink);margin-top:10px;padding-top:8px}
+.infobox .sublab{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:0 9px;font-size:.76rem;line-height:1.6;background:var(--card)}
+.infobox .sublab.bread{background:var(--yellow)}
+.infobox .sublab.main{background:var(--coral)}
+.hlbox{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:8px 0 4px;background:var(--yellow-l);border:2.5px solid var(--ink);border-radius:14px;padding:5px 12px}
+.hlbox b{font-weight:400;font-size:1.3rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.hlbox span{flex-basis:100%;font-size:.82rem;color:var(--ink2);line-height:1.4}
+mark.hl{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:0 8px;font-size:.98rem}
+.infobox .sub:first-child{border-top:0;margin-top:0;padding-top:0}
+.infobox .subname + ul{margin-top:2px}
+.infobox .subname{margin-top:4px;font-size:.95rem}
+.infobox .subtxt{color:var(--ink2);font-size:.85rem}
 .ti .infobox ul{color:var(--ink);padding-left:1.1em;margin:0;font-size:.87rem}
 
 .flight + .flight{margin-top:14px}
@@ -514,7 +526,7 @@ ICON.tour = ICON.car;
 ICON.taxi = ICON.car;
 ICON.subway = ICON.train;
 const MODE = {subway:'地鐵',taxi:'計程車',tour:'跟團',car:'包車',walk:'步行',train:'JR',rope:'纜車',plane:'飛機'};
-const BADGE = {along:'<span class="bd along">順路</span>',must:'<span class="bd must">★ 必去</span>',booked:'<span class="bd booked">已預約</span>',self:'<span class="bd self">自費</span>',public:'<span class="bd public">公費</span>',reserve:'<span class="bd reserve">需先訂位</span>'};
+const BADGE = {along:'<span class="bd along">順路</span>',must:'<span class="bd must">★ 必去</span>',booked:'<span class="bd booked">已預約</span>',self:'<span class="bd self">自費</span>',ticket:'<span class="bd self">門票自費</span>',public:'<span class="bd public">公費</span>',reserve:'<span class="bd reserve">需先訂位</span>',pick:'<span class="bd reserve">二擇一</span>'};
 
 /* ---------- day illustrations ---------- */
 const ILLUS = {
@@ -562,6 +574,46 @@ const ILLUS = {
       <path d="M-2 52l2 3 2-3" fill="#F2A497" stroke-width="2"/>
     </g></g>
     </g></svg>`,
+  xmas:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
+    <path d="M3 94Q80 84 157 94V100Q157 117 140 117H20Q3 117 3 100Z" fill="#E5F2F8"/>
+    <g transform="translate(100 4) scale(1.7)"><g class="float"><path d="M28 12c0-1-.8-1.8-1.8-1.8H21L15 2h-2.4l3 8.2H10.4L8.6 8H7l1.2 4L7 16h1.6l1.8-2.2h5.2l-3 8.2H15l6-8.2h5.2c1 0 1.8-.8 1.8-1.8z" fill="#A8D3E6" stroke-width="1.5"/></g></g>
+    <path d="M8 20Q50 44 100 22" fill="none" stroke-width="2"/>
+    <g stroke-width="2"><circle class="twinkle" cx="22" cy="28" r="4" fill="#F6D27A"/><circle cx="40" cy="34" r="4" fill="#F2A497"/><circle class="twinkle" cx="58" cy="35" r="4" fill="#B9DAA5"/><circle cx="76" cy="32" r="4" fill="#A8D3E6"/><circle class="twinkle" cx="92" cy="26" r="4" fill="#F6D27A"/></g>
+    <g transform="translate(44 100)">
+      <g fill="none" stroke-width="2.6"><path class="steam" d="M-8 -34q-5-6 0-12t0-12"/><path class="steam" style="animation-delay:.8s" d="M2 -34q-5-6 0-12t0-12"/><path class="steam" style="animation-delay:1.6s" d="M12 -34q-5-6 0-12t0-12"/></g>
+      <path d="M14 -22q12 0 12 9t-12 9" fill="none"/>
+      <path d="M-16 -30H16V-6Q16 2 8 2H-8Q-16 2 -16 -6Z" fill="#F2A497"/>
+      <path d="M-16 -24H16" fill="none" stroke-width="2.4"/>
+      <circle cx="-18" cy="-30" r="7" fill="#F6D27A"/><path d="M-18 -37V-23M-25 -30H-11" fill="none" stroke-width="1.6"/>
+      <path d="M6 -40L10 -26" fill="none" stroke="#A0703A" stroke-width="3.4"/>
+    </g>
+    <g transform="translate(112 98)">
+      <g fill="none" stroke-width="2.4"><path class="steam" d="M-5 -18q-4-5 0-10t0-10"/><path class="steam" style="animation-delay:.8s" d="M5 -18q-4-5 0-10t0-10"/></g>
+      <path d="M-24 0A24 20 0 0 1 24 0Z" fill="#8C8580"/>
+      <path d="M-28 0H28" fill="none"/>
+      <path d="M-10 4V9M10 4V9" fill="none" stroke-width="2.4"/>
+      <g fill="#F2A497" stroke-width="2"><path d="M-14 -8q6-6 12 0q-6 4-12 0z"/><path d="M0 -14q6-6 12 0q-6 4-12 0z"/><path d="M2 -4q6-6 12 0q-6 4-12 0z"/></g>
+      <g fill="#B9DAA5" stroke-width="1.8"><circle cx="-18" cy="-3" r="3"/><circle cx="18" cy="-4" r="3"/></g>
+    </g>
+    </g></svg>`,
+  snowmo:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
+    <path d="M72 62L106 24L140 62Z" fill="#B9DAA5"/>
+    <path d="M106 24L95.5 35.5L101.5 33.5L106 39L111 33.5L116.5 35.5Z" fill="#fff"/>
+    <path d="M3 62H157V78H3Z" fill="#A8D3E6"/>
+    <path d="M84 70q8-3 16 0M118 70q8-3 16 0" fill="none" stroke-width="2.2"/>
+    <path d="M3 80Q80 68 157 80V100Q157 117 140 117H20Q3 117 3 100Z" fill="#E5F2F8"/>
+    <g class="twinkle"><path d="M34 18l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#F6D27A" stroke-width="2"/></g>
+    <g fill="#fff" stroke-width="1.8"><circle cx="60" cy="20" r="2.5"/><circle cx="20" cy="46" r="2.5"/><circle cx="140" cy="16" r="2.5"/></g>
+    <g transform="translate(58 92)"><g class="float">
+      <rect x="-26" y="2" width="28" height="8" rx="4" fill="#3E3A39"/>
+      <path d="M-30 0H8L22 -10H28L24 4H-30Z" fill="#F2A497"/>
+      <path d="M-22 0V-7H-2V0" fill="#F6D27A"/>
+      <path d="M18 -7L24 -18" fill="none"/>
+      <path d="M12 4V12M-30 14H30Q36 14 38 8" fill="none"/>
+    </g></g>
+    </g></svg>`,
   onsen:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
     <path d="M60 72L100 30L140 72Z" fill="#B9DAA5"/>
@@ -572,6 +624,19 @@ const ILLUS = {
       <g fill="none" stroke-width="2.6"><path class="steam" d="M-9 -6q-5-6 0-12t0-12"/><path class="steam" style="animation-delay:.8s" d="M0 -6q-5-6 0-12t0-12"/><path class="steam" style="animation-delay:1.6s" d="M9 -6q-5-6 0-12t0-12"/></g>
       <path d="M-18 0h36a18 12 0 0 1-36 0z" fill="#F2A497"/>
     </g>
+    </g></svg>`,
+  hamburg:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
+    <g transform="translate(112 12)"><g class="float"><path d="M28 12c0-1-.8-1.8-1.8-1.8H21L15 2h-2.4l3 8.2H10.4L8.6 8H7l1.2 4L7 16h1.6l1.8-2.2h5.2l-3 8.2H15l6-8.2h5.2c1 0 1.8-.8 1.8-1.8z" fill="#A8D3E6" stroke-width="2.4"/></g></g>
+    <g fill="none" stroke-width="2.6"><path class="steam" d="M58 50q-6-7 0-14t0-14"/><path class="steam" style="animation-delay:.8s" d="M74 50q-6-7 0-14t0-14"/><path class="steam" style="animation-delay:1.6s" d="M90 50q-6-7 0-14t0-14"/></g>
+    <ellipse cx="78" cy="84" rx="64" ry="22" fill="#F6D27A"/>
+    <ellipse cx="78" cy="82" rx="52" ry="16" fill="#FFFFFF"/>
+    <ellipse cx="72" cy="77" rx="30" ry="14" fill="#F2A497"/>
+    <path d="M56 70l8 12M68 67l9 14M80 67l8 12" fill="none" stroke-width="2.4"/>
+    <path d="M60 64q6-3 10 1q4-3 8 0" fill="none" stroke="#F6D27A" stroke-width="3"/>
+    <circle cx="112" cy="80" r="7" fill="#B9DAA5"/><circle cx="121" cy="86" r="6" fill="#B9DAA5"/>
+    <path d="M103 90l14-4 6 3" fill="none" stroke-width="2.4"/>
+    <path d="M30 104q48 10 96 0" fill="none" stroke-width="2.4"/>
     </g></svg>`,
   ramen:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
@@ -591,84 +656,108 @@ const ILLUS = {
 // 行程內容與順序依使用者提供的圖片；固定：包車出發時間、餐廳預約時間、航班。其他時間依車程調整。
 const DAYS = [
   {
-    date:'12/23', wd:'三', short:'抵達札幌', color:'var(--green)', light:'var(--green-l)', illus:'arrive',
+    date:'12/23', wd:'三', short:'抵達札幌', color:'var(--green)', light:'var(--green-l)', illus:'xmas',
     title:'搭 JX318 抵達新千歲，入住札幌',
     meta:['<span class="pill">10:20 臺中起飛</span>','<span class="pill">15:00 抵達</span>','<span class="pill">晚餐 20:15 已預約</span>'],
     items:[
       {t:'10:20', h:'JX318 起飛', d:['臺中國際機場第 2 航廈','Airbus A321neo，經濟艙'], mv:['plane','RMQ → CTS，約 3 小時 40 分']},
-      {t:'15:00', h:'抵達新千歲機場國際線航廈', d:['日本時間，比台灣快 1 小時']},
-      {t:'', h:'入住京急 EX Hotel 札幌', d:['住宿 12/23–12/28，共 5 晚']},
+      {t:'15:00', h:'抵達新千歲機場國際線航廈', d:['日本時間，比台灣快 1 小時','入境、領行李後，跟著「JR」標示走到國內線航廈地下 1 樓的 JR 新千歲機場站'], mv:[['walk','國際線航廈 → JR 新千歲機場站，約 10 分鐘'],['train','JR 快速 Airport 往札幌，約 37 分鐘，¥1,230']]},
+      {t:'', h:'入住京急 EX Hotel 札幌', d:['在 JR 札幌站下車，從西剪票口往北口出站，步行約 1 分鐘到飯店','快速 Airport 約 12 分鐘一班，可以刷 Suica 等交通 IC 卡','住宿 12/23–12/28，共 5 晚']},
       {t:'', h:'札幌慕尼黑聖誕市集', tags:['must'], via:['walk','約 10 分鐘'], d:['從飯店走地下步道「チ・カ・ホ」，札幌站往南直通大通站，全程室內有暖氣','大通公園 1、2 丁目','營業時間 11:00–21:00（最後點餐 20:45）','熱紅酒、小吃淺嚐就好，留胃給晚餐']},
       {t:'20:15', h:'晚餐：炭火兜 ひつじ', map:['炭火兜 ひつじ','北海道産ひつじ肉 炭火兜 ひつじ 札幌'], tags:['booked'], via:['walk','約 15 分鐘'], d:['從市集走地下街「ポールタウン（Pole Town）」，大通站往南直通薄野站，全程室內有暖氣','從薄野站出來，再走約 3 分鐘（220 公尺）到店','營業時間 18:00–03:00','全席可吸菸']}
     ]
   },
   {
-    date:'12/24', wd:'四', short:'洞爺湖・登別', color:'var(--coral)', light:'var(--coral-l)', illus:'onsen',
-    title:'洞爺湖、Lake Hill Farm、登別地獄谷、できたて屋、狸小路',
-    meta:['<span class="pill">包車 08:30 出發</span>','<span class="pill">4 人</span>'],
+    date:'12/24', wd:'四', short:'洞爺湖・有珠山', color:'var(--coral)', light:'var(--coral-l)', illus:'snowmo',
+    title:'中山峠、喜茂別雪地摩托車、Silo 展望台、Lake Hill Farm、有珠山纜車、Mia Angela 晚餐',
+    meta:['<span class="pill">包車 08:30–18:30（10 小時）</span>','<span class="pill">4 人</span>','<span class="pill">晚餐 18:45 已預約</span>'],
     items:[
-      {t:'08:30', h:'京急 EX 酒店札幌出發', mv:['car','札幌 → 洞爺湖 Silo 展望台，約 2 小時']},
+      {t:'08:30', h:'京急 EX 酒店札幌出發', mv:['car','札幌 → 中山峠，約 1 小時']},
+      {t:'09:40–10:30', h:'中山峠・道の駅 望羊中山', map:['道の駅 望羊中山','道の駅 望羊中山 喜茂別町川上345'], d:['招牌炸馬鈴薯串「あげいも」','天氣好可以看羊蹄山','營業 9:00–17:00'], mv:['car','中山峠 → 喜茂別，約 20–30 分鐘']},
+      {t:'11:00 報到', h:'雪地摩托車：SNOW WORLD 喜茂別', hl:'<b>11:30</b> 預約場次<span>旅行社預約・預約人：陳</span>', map:['SNOW WORLD 喜茂別','スノーワールド 喜茂別町字栄99-3'], tags:['booked'], d:['喜茂別町字栄 99-3，電話 0136-31-2300','預約訊息沒寫活動多久，先抓約 1 小時'], mv:['car','喜茂別 → 洞爺湖 Silo 展望台，約 40 分鐘']},
+      /*
       {t:'10:30–11:00', h:'雪地摩托車 長路線', tags:['reserve'], d:['在洞爺湖 Silo 展望台，約 30 分鐘（含講解）','自己騎乘，馳騁大雪原','成人 ¥8,000／人；後座同乘者（6 歲以上）¥4,000／人','若當天沒開放，跳過這項，直接看湖景、拍照']},
       {t:'11:00–11:15', h:'雪地泛舟', tags:['reserve'], d:['雪地摩托車牽引泛舟艇，約 10 分鐘','成人 ¥2,000／人，最多同乘 5 人']},
-      {t:'11:15–11:40', h:'洞爺湖 Silo 展望台', d:['欣賞洞爺湖景色、拍照'], mv:['car','Silo 展望台 → Lake Hill Farm，約 10 分鐘']},
+      */
+      {t:'13:10–13:30', h:'洞爺湖 Silo 展望台', d:['欣賞洞爺湖景色、拍照'], mv:['car','Silo 展望台 → Lake Hill Farm，約 10 分鐘']},
+      /*
       {t:'11:50–12:30', h:'Lake Hill Farm', d:['吃冰淇淋、甜點','欣賞雪景、拍照'], mv:['car','Lake Hill Farm → 洞爺湖溫泉街，約 20 分鐘']},
-      {t:'12:50–13:50', h:'洞爺湖溫泉街・麺や嵐午餐', map:['麺や嵐','麺や嵐 北海道虻田郡洞爺湖町洞爺湖温泉124'], d:['麺や嵐：洞爺湖溫泉 124，電話 090-2076-5244','營業 11:30–15:00、17:00–20:00，週五公休（週三偶爾休息）','只收現金，不能用 PayPay 等電子支付','湖畔散步、拍照'], mv:['car','洞爺湖 → 登別，約 1 小時 20 分']},
-      {t:'15:10–15:55', h:'登別地獄谷', tags:['must'], d:['欣賞火山地熱景觀','散步、拍照'], mv:['car','登別 → サッポロファクトリー，約 1 小時 45 分']},
-      {t:'17:40–18:40', h:'晚餐：できたて屋 サッポロファクトリー店', map:['できたて屋 サッポロファクトリー店','一夜干しと海鮮丼 できたて屋 サッポロファクトリー店'], d:['包車在サッポロファクトリー結束','一夜干定食和海鮮丼，每人約 ¥1,000–2,000','不接受訂位，現場排隊','營業 11:00–22:00（不定休，依商場）','中庭聖誕季有大型聖誕樹（以商場公告為準）'], mv:[['walk','約 15–20 分鐘'],['subway','巴士中心前站 → 大通站，東西線 1 站']]},
-      {t:'18:55–21:00', h:'狸小路商店街', d:['有屋頂的商店街，下雪也能慢慢逛','藥妝、伴手禮店集中，很多店開到晚上 9、10 點','逛完可搭地鐵南北線從大通站一站回札幌站，或步行約 15–20 分鐘回飯店']}
+      */
+      /*{t:'13:45–14:40', h:'洞爺湖溫泉街・麺や嵐午餐', map:['麺や嵐','麺や嵐 北海道虻田郡洞爺湖町洞爺湖温泉124'], d:['麺や嵐：洞爺湖溫泉 124，電話 090-2076-5244','營業 11:30–15:00、17:00–20:00，週五公休（週三偶爾休息）','只收現金，不能用 PayPay 等電子支付','湖畔散步、拍照'], mv:['car','溫泉街 → 有珠山纜車，約 10 分鐘']},
+      */
+      {t:'13:40–14:20', h:'Lake Hill Farm 午餐', map:['Lake Hill Farm','Lake Hill Farm 洞爺湖町花和127'], d:['手作披薩、和牛咖哩，飯後吃冰淇淋、奶油泡芙','看羊蹄山雪景','營業 9:00–17:00，可以刷卡'], mv:['car','Lake Hill Farm → 有珠山纜車，約 30 分鐘']},
+      {t:'14:50–15:50', h:'昭和新山周邊', tags:['pick'], d:['兩個都在同一個廣場，當天看天氣和時間選一個'],
+        info:{list:[], subs:[
+          {label:'方案 A', cls:'planb', name:'<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('有珠山ロープウェイ 壮瞥町昭和新山184-5') + '" target="_blank" rel="noopener">有珠山纜車</a>', list:['坐 6 分鐘上山，俯看洞爺湖和昭和新山','約每 15 分鐘一班，往返 ¥1,600','12/31 前營運 9:00–16:00，15:45 前排隊下山比較保險']},
+          {label:'方案 B', cls:'planb', name:'<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('昭和新山熊牧場 壮瞥町昭和新山183') + '" target="_blank" rel="noopener">昭和新山＋熊牧場</a>', list:['昭和新山在停車場就看得到','熊牧場冬天 8:30–16:30，可以餵熊']}
+        ]},
+        mv:['car','有珠山 → 大丸札幌店，約 2 小時，16:00 出發']},
+      
+      {t:'18:45', h:'晚餐：Mia Angela 大丸札幌店', map:['Mia Angela 大丸札幌店','ミアアンジェラ 大丸札幌店'], tags:['booked'], d:['已預約 12/24 18:45，4 位','包車約 18:00 直接送到大丸，包車在這裡結束','飯後走約 3 分鐘回飯店','RISTORANTE & BAR ITALIANA ミアアンジェラ，北海道食材義大利菜','大丸札幌 8 樓，札幌市中央區北 5 條西 4 丁目 7','營業到 22:00，最後點餐 21:30，大丸全館禁菸','每人約 ¥3,000–4,000','吃完早點回飯店休息，隔天一早出發']},
+      /*{t:'18:00–19:00', h:'晚餐：できたて屋 サッポロファクトリー店', map:['できたて屋 サッポロファクトリー店','一夜干しと海鮮丼 できたて屋 サッポロファクトリー店'], d:['包車在サッポロファクトリー結束','一夜干定食和海鮮丼，每人約 ¥1,000–2,000','不接受訂位，現場排隊','營業 11:00–22:00（不定休，依商場）','中庭聖誕季有大型聖誕樹（以商場公告為準）'], mv:[['walk','約 15–20 分鐘'],['subway','巴士中心前站 → 大通站，東西線 1 站']]},
+      */
+      
     ]
   },
   {
     date:'12/25', wd:'五', short:'旭山・美瑛', color:'var(--mizu)', light:'var(--mizu-l)', illus:'penguin',
-    title:'旭山動物園、美瑛小鎮、聖誕樹、白鬚瀑布、森林精靈露台',
-    meta:['<span class="pill">跟團一日遊</span>','<span class="pill">晚餐尚未訂位</span>'],
+    title:'旭山動物園、美瑛聖誕樹、美瑛小鎮、白鬚瀑布、森林精靈露台',
+    meta:['<span class="pill">跟團一日遊</span>'],
     items:[
-      {t:'08:00', h:'司機依序上門接客人'},
-      {t:'08:30', h:'正式從札幌出發', mv:['tour','札幌 → 旭山動物園，2 小時']},
-      {t:'10:30–12:00', h:'旭山動物園・企鵝散步', tags:['must','self'], d:['門票自費','遊玩時間約 90 分鐘'], mv:['tour','旭山動物園 → 美瑛，30 分鐘']},
-      {t:'12:30–14:00', h:'美瑛小鎮・美瑛神社・自由午餐', tags:['self'], d:['午餐自費','停留時間約 90 分鐘'],
-        info:{title:'午餐：<a href="https://maps.app.goo.gl/7btQZACzpTp5NW4N8" target="_blank" rel="noopener">ファミリーレストラン だいまる</a>', list:['道地日式家庭餐廳，有拉麵、咖哩飯、豬排丼、烏龍麵，多用美瑛在地食材','必吃：咖哩烏龍麵、炸豬排','營業時間 11:00–15:00']},
-        mv:['tour','美瑛 → 聖誕樹，10 分鐘']},
-      {t:'14:10–14:40', h:'美瑛・聖誕樹', tags:['must'], d:['遊玩時間約 30 分鐘'], mv:['tour','聖誕樹 → 白鬚瀑布，30 分鐘']},
-      {t:'15:10–15:30', h:'白鬚瀑布', d:['遊玩時間約 20 分鐘'], mv:['tour','白鬚瀑布 → 精靈露台，約 50 分鐘']},
-      {t:'16:20–17:30', h:'森林精靈露台・冬季點燈', tags:['must'], d:['遊玩時間約 70 分鐘'], mv:['tour','精靈露台 → 札幌，2 小時']},
-      {t:'19:30', h:'抵達札幌市區', d:['札幌中央區內地址提供上門接送服務']},
-      {t:'20:00', h:'晚餐：Mia Angela 大丸札幌店', map:['Mia Angela 大丸札幌店','ミアアンジェラ 大丸札幌店'], tags:['reserve'], d:['RISTORANTE & BAR ITALIANA ミアアンジェラ','大丸札幌 8 樓，札幌市中央區北 5 條西 4 丁目 7','營業到 22:00，最後點餐 21:30']}
+      {t:'07:30–07:40', h:'司機依序上門接客人', d:['旅行社因雪天路況提前 30 分鐘出發（原定 08:00）','各組實際接送時間會在群組另行通知'], mv:['tour','札幌 → 旭山動物園，2 小時 20 分']},
+      {t:'10:50–12:20', h:'旭山動物園・企鵝散步', tags:['ticket'], d:['門票自費','遊玩時間約 90 分鐘','企鵝散步上午場 11:00 開始'], mv:['tour','旭山動物園 → 聖誕樹，50 分鐘']},
+      {t:'13:10–13:35', h:'美瑛聖誕樹', d:['下車拍照，停留約 25 分鐘'], mv:['tour','聖誕樹 → 美瑛，10 分鐘']},
+      {t:'13:45–15:00', h:'美瑛小鎮・自由午餐', tags:['self'], d:['午餐自費','停留時間約 75 分鐘','美瑛 JR 站周邊自由活動，按指定時間回到集合點'],
+        info:{label:'午餐', title:'<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('洋食とCafe じゅんぺい 美瑛町本町4-4-10') + '" target="_blank" rel="noopener">洋食とcafe じゅんぺい</a>', list:['洋食咖啡餐廳，美瑛鎮中心午餐第一名','招牌：炸蝦丼、可樂餅','營業時間 11:00–15:00，賣完提早打烊，週一公休'],
+          subs:[
+            {label:'Plan B', cls:'planb', name:'<a href="https://maps.app.goo.gl/7btQZACzpTp5NW4N8" target="_blank" rel="noopener">ファミリーレストラン だいまる</a>', list:['招牌：咖哩烏龍麵、炸豬排','營業時間 11:00–15:00，週三公休']},
+            {label:'飯後買麵包', cls:'bread', name:'<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('美瑛選果 美瑛小麦工房') + '" target="_blank" rel="noopener">美瑛小麦工房</a>', list:['用美瑛小麥做的麵包','冬天在車站旁的美瑛選果裡賣','營業時間 10:00–17:00']}
+          ]},
+        mv:['tour','美瑛 → 白鬚瀑布，25 分鐘']},
+      
+      {t:'15:25–15:45', h:'白鬚瀑布', d:['遊玩時間約 20 分鐘'], mv:['tour','白鬚瀑布 → 精靈露台，約 60 分鐘']},
+      {t:'16:45–17:35', h:'森林精靈露台・冬季點燈', d:['遊玩時間約 50 分鐘'], mv:['tour','精靈露台 → 札幌，2 小時 30 分']},
+      {t:'20:05', h:'預計抵達札幌市區', d:['抵達後依序送回各組住宿地點','實際回到飯店的時間看送客順序和路況']},
+      
     ]
   },
   {
     date:'12/26', wd:'六', short:'頭大佛・藻岩山', color:'var(--yellow)', light:'var(--yellow-l)', illus:'ropeway',
-    title:'頭大佛、湯咖哩、支笏湖、定山溪、藻岩山景觀晚餐',
-    meta:['<span class="pill">包車 09:00–17:30</span>','<span class="pill">晚餐 19:00 已預約</span>'],
+    title:'頭大佛、湯咖哩、支笏湖、Masále 巧克力、藻岩山景觀晚餐',
+    meta:['<span class="pill">包車 10 小時（09:00–19:00）</span>','<span class="pill">晚餐 19:00 已預約</span>'],
     items:[
       {t:'09:00', h:'札幌飯店出發', d:['09:00 札幌市區飯店接送'], mv:['car','約 45 分鐘']},
-      {t:'09:45–10:00', h:'真駒內瀧野靈園・摩艾石像', d:['拍照']},
-      {t:'10:00–10:45', h:'頭大佛殿', tags:['must'], d:['參拜費 1,000 日圓／人','12 月開放時間 10:00–15:00','可以逛旁邊的ロタンダカフェ&ストア（冬季 10:00–15:00），有頭大佛周邊商品和安藤忠雄簽名書'], mv:['car','約 20 分鐘']},
-      {t:'11:05–12:05', h:'奧芝商店 眞樂莊・湯咖哩午餐', map:['奧芝商店 眞樂莊','奥芝商店 眞樂荘 札幌市南区真駒内本町6-1-1'], d:['札幌市南區真駒內本町 6-1-1','營業時間 11:00–15:00（不定休）'], mv:['car','約 1 小時']},
-      {t:'13:05–14:40', h:'支笏湖', tags:['must'], d:['湖畔散策、拍照、自由活動','北海道千歲市支笏湖溫泉'], mv:['car','支笏湖 → 定山溪，約 1 小時 10 分']},
-      {t:'15:50–16:50', h:'定山溪溫泉街', d:['溫泉街散步、泡足湯','北海道札幌市南區定山溪溫泉','二見公園施工中，冬季走不到二見吊橋'], mv:['car','定山溪 → 藻岩山纜車站，約 40 分鐘']},
-      {t:'17:30', h:'藻岩山纜車站取票，搭纜車上山', tags:['must'], d:['包車在藻岩山纜車山麓站結束','先到 4 樓售票處出示預約證明取票，最晚 18:30 前','傍晚纜車可能要排隊約 1 小時，提早到預留時間','搭空中纜車到中腹，再轉迷你纜車到山頂，約 15 分鐘一班','上山後可以先在山頂展望台看夜景']},
+      {t:'09:45–10:00', h:'真駒內瀧野靈園・摩艾石像', d:['拍照','路況慢的話這站可以跳過，頭大佛 10:00 才開']},
+      {t:'10:00–10:40', h:'頭大佛殿', tags:['must'], d:['參拜費 1,000 日圓／人','12 月開放時間 10:00–15:00','可以逛旁邊的ロタンダカフェ&ストア（冬季 10:00–15:00），有頭大佛周邊商品和安藤忠雄簽名書'], mv:['car','約 20 分鐘']},
+      {t:'11:00–12:00', h:'奧芝商店 眞樂莊・湯咖哩午餐', map:['奧芝商店 眞樂莊','奥芝商店 眞樂荘 札幌市南区真駒内本町6-1-1'], d:['札幌市南區真駒內本町 6-1-1','營業時間 11:00–15:00（不定休）'], mv:['car','約 1 小時']},
+      {t:'13:00–15:30', h:'支笏湖', tags:['must'], d:['湖畔散策、拍照、自由活動','北海道千歲市支笏湖溫泉','約 16:00 天黑，趁天亮多拍湖景','<b>最晚 15:15 離開</b>：回程走國道 453 號山路，雪天天黑後會開得慢'], mv:['car','支笏湖 → Masále，約 1 小時']},
+      {t:'16:30–17:00', h:'Chocolatier Masále 本店', map:['Chocolatier Masále 本店','ショコラティエ マサール 本店 札幌市中央区南11条西18'], d:['札幌市中央區南 11 條西 18 丁目 1-30','營業 10:00–18:00，週二公休','巧克力聖代、熔岩巧克力蛋糕、布朗尼，可以內用或外帶','時間不夠就外帶，或直接去藻岩山纜車站，店離纜車站很近'], mv:['car','Masále → 藻岩山纜車站，車程很短']},
+      {t:'17:00', h:'藻岩山纜車站取票，搭纜車上山', tags:['must'], d:['包車在藻岩山纜車山麓站結束，約 17:00 到，預留約 2 小時給雪天路況','先到 4 樓售票處出示預約證明取票，最晚 18:30 前','傍晚纜車可能要排隊約 1 小時，提早到預留時間','搭空中纜車到中腹，再轉迷你纜車到山頂，約 15 分鐘一班','上山後可以先在山頂展望台看夜景','風大或大雪纜車會停駛，當天下午先看纜車官網的運行狀況，停駛就打給 THE JEWELS 改期或取消']},
       {t:'19:00–20:30', h:'THE JEWELS 藻岩山景觀餐廳', map:['THE JEWELS','THE JEWELS もいわ山 札幌'], tags:['must','booked'], d:['藻岩山山頂，札幌市中央區伏見 5 丁目 3-7','已預約 2026/12/26 19:00，用餐約 1.5 小時','餐後搭纜車下山，欣賞札幌夜景，再自行返回飯店']}
     ]
   },
   {
     date:'12/27', wd:'日', short:'市區自由行', color:'var(--green)', light:'var(--green-l)', illus:'free',
-    title:'札幌市區自由活動、トリトン午餐',
-    meta:['<span class="pill">自由活動</span>'],
+    title:'札幌市區自由活動、牛禪 Norbesa 壽喜燒晚餐',
+    meta:['<span class="pill">自由活動</span>','<span class="pill">晚餐 20:00 已預約</span>'],
     items:[
-      {t:'11:00', h:'午餐：回転寿しトリトン 北8条光星店', map:['回転寿しトリトン 北8条光星店','回転寿しトリトン 北8条光星店 札幌市東区北8条東5丁目19-1'], via:['walk','飯店 → トリトン，約 15 分鐘'], d:['札幌市東區北 8 條東 5 丁目 19-1','營業 11:00–22:00（最後點餐 21:30）','離札幌市區最近的トリトン分店','人氣迴轉壽司，週日中午常要排隊，建議 11:00 開門就到']}
+      {t:'', h:'全天自由活動'},
+      {t:'下午', h:'白樺 狸小路5丁目店・買日高昆布', map:['白樺 狸小路5丁目店','白樺 狸小路5丁目店 札幌市中央区南2条西5丁目14'], d:['要買：北海道名産「日高昆布」100g 袋裝，做高湯、火鍋、湯豆腐用','給店員看可以說：日高昆布（だし・鍋もの用）ありますか？','札幌市中央區南 2 條西 5 丁目 14，電話 011-219-2227','營業 9:00–21:00，可以刷卡','<img src="kombu.jpg" alt="要買的日高昆布" loading="lazy" style="display:block;width:100%;max-width:420px;border-radius:10px;margin-top:6px">']},
+      {t:'20:00', h:'晚餐：牛禪 薄野 Norbesa 店', map:['牛禪 薄野 Norbesa 店','牛禅 すすきの ノルベサ店 札幌'], tags:['booked'], d:['已預約 12/27 20:00，4 位（食べログ）','狸小路 5 丁目旁 Norbesa 6 樓','壽喜燒、涮涮鍋吃到飽，限 2 小時，每人約 ¥3,278–6,578（含稅）','吃完約 22:00，搭地鐵南北線薄野站到札幌站回飯店，隔天 9:00 退房']}
+      /*{t:'晚餐', h:'晚餐：シハチ鮮魚店 狸COMICHI店', map:['シハチ鮮魚店 狸COMICHI店','シハチ鮮魚店 狸COMICHI 札幌市中央区南2条西2丁目5'], d:['札幌市中央區南 2 條西 2 丁目 5，COMICHI 內，狸小路旁','海鮮丼，每人約 ¥2,000–3,000','營業 10:00–23:00（料理最後點餐 22:00）','不能訂位，現場排隊，建議 17:30 前或 20:00 後到','可以刷卡或 PayPay'],
+        info:{label:'Plan B', cls:'planb', title:'<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('回転寿しトリトン 北8条光星店 札幌市東区北8条東5丁目19-1') + '" target="_blank" rel="noopener">回転寿しトリトン 北8条光星店</a>', list:['人氣迴轉壽司，札幌市東區北 8 條東 5 丁目 19-1','營業 11:00–22:00（最後點餐 21:30）','從飯店走約 15 分鐘，週日常要排隊']}}*/
     ]
   },
   {
-    date:'12/28', wd:'一', short:'市區・回程', color:'var(--coral)', light:'var(--coral-l)', illus:'ramen',
+    date:'12/28', wd:'一', short:'市區・回程', color:'var(--coral)', light:'var(--coral-l)', illus:'hamburg',
     title:'北海道神宮、Bit Better 午餐、搭機回台',
     meta:['<span class="pill">回程日</span>','<span class="pill">16:00 起飛</span>'],
     items:[
       {t:'09:00–09:30', h:'飯店退房、寄放行李', d:['京急 EX Hotel 札幌','退房後將行李寄放在飯店']},
       {t:'09:45–10:50', h:'北海道神宮', map:['北海道神宮','北海道神宮 札幌市中央区宮ケ丘474'], via:['taxi','飯店 → 北海道神宮，約 15 分鐘'], d:['參拜、拍照，欣賞境內雪景','可以買梅酒','11–12 月開門時間 07:00–16:00']},
-      {t:'11:00–11:50', h:'Bit Better・漢堡排午餐', map:['Bit Better','Bit Better ビットベター 札幌市中央区宮の森1条10-3-23'], via:['walk','北海道神宮 → Bit Better，約 5 分鐘'], d:['漢堡排專門店，肉排用洞爺湖和牛加北海道豬肉','札幌市中央區宮の森 1 條 10-3-23 ヒルズラボ 2F','午餐 11:00–15:00（最後點餐 14:30），週三公休','電話 011-215-4405']},
-      {t:'12:05–12:30', h:'飯店領取行李', via:['taxi','Bit Better → 飯店，約 15 分鐘'], d:['京急 EX Hotel 札幌']},
-      {t:'13:30–16:00', h:'辦理報到、安檢、出境及登機', via:['train','快速 Airport 約 37 分鐘'], d:['12:30 從 JR 札幌站搭到新千歲機場站','建議最晚 13:30 抵達機場，預留充足時間']},
+      {t:'11:00–12:15', h:'Bit Better・漢堡排午餐', map:['Bit Better','Bit Better ビットベター 札幌市中央区宮の森1条10-3-23'], via:['walk','北海道神宮 → Bit Better，約 5 分鐘'], d:['漢堡排專門店，肉排用洞爺湖和牛加北海道豬肉','札幌市中央區宮の森 1 條 10-3-23 ヒルズラボ 2F','午餐 11:00–15:00（最後點餐 14:30），週三公休','電話 011-215-4405']},
+      {t:'12:30–12:50', h:'飯店領取行李', via:['taxi','Bit Better → 飯店，約 15 分鐘'], d:['京急 EX Hotel 札幌']},
+      {t:'13:40–16:00', h:'辦理報到、安檢、出境及登機', via:['train','快速 Airport 約 37 分鐘'], d:['13:00 從 JR 札幌站搭到新千歲機場站','約 13:40 抵達機場，離起飛還有約 2 小時 20 分']},
       {t:'16:00', h:'JX319 新千歲機場起飛', d:['搭乘回台班機'], mv:['plane','CTS → RMQ，約 4 小時 55 分']},
       {t:'19:55', h:'抵達臺中國際機場第 2 航廈', d:['結束愉快的北海道之旅！']}
     ]
@@ -738,8 +827,9 @@ function show(i, animate) {
       <div class="ti-card">
         <div class="ti-head">${it.t ? `<span class="time">${it.t}</span>` : ''}${tags.map(t => BADGE[t]).join('')}</div>
         <h4>${it.map ? it.h.replace(it.map[0], `<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.map[1])}" target="_blank" rel="noopener">${it.map[0]}</a>`) : it.h}</h4>
+        ${it.hl ? `<div class="hlbox">${it.hl}</div>` : ''}
         ${it.d ? `<ul>${it.d.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
-        ${it.info ? `<div class="infobox"><b>${it.info.title}</b><ul>${it.info.list.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+        ${it.info ? `<div class="infobox">${it.info.label ? `<span class="sublab ${it.info.cls || 'main'}">${it.info.label}</span><div class="subname">${it.info.title}</div>` : it.info.title ? `<b>${it.info.title}</b>` : ''}${it.info.list.length ? `<ul>${it.info.list.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${(it.info.subs || []).map(s => `<div class="sub"><span class="sublab ${s.cls}">${s.label}</span><div class="subname">${s.name}</div>${s.list ? `<ul>${s.list.map(x => `<li>${x}</li>`).join('')}</ul>` : `<div class="subtxt">${s.txt}</div>`}</div>`).join('')}</div>` : ''}
       </div></li>`;
     return html;
   }).join('');
