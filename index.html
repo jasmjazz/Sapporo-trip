@@ -244,6 +244,8 @@ svg .swing{animation:swing 2.6s ease-in-out infinite;transform-box:fill-box;tran
 svg .waddle{animation:waddle 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 svg .steam{animation:steam 2.4s ease-in-out infinite}
 svg .twinkle{animation:twinkle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+svg .snow{animation:snowfall 6s linear infinite}
+@keyframes snowfall{0%{transform:translateY(-8px);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateY(64px);opacity:0}}
 svg .flake{animation:fall linear infinite}
 @keyframes float{50%{transform:translateY(-5px)}}
 @keyframes drift{to{transform:translateX(26px)}}
@@ -535,6 +537,9 @@ const ILLUS = {
     <path d="M3 92Q80 78 157 90V100Q157 117 140 117H20Q3 117 3 100Z" fill="#E5F2F8"/>
     <g transform="translate(112 92)"><path d="M0 -66L-13 -40H13Z" fill="#B9DAA5"/><path d="M0 -52L-19 -22H19Z" fill="#B9DAA5"/><path d="M0 -36L-24 0H24Z" fill="#B9DAA5"/><path d="M-3 0v8h6V0" fill="#F6D27A"/></g>
     <g class="twinkle"><path d="M112 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F6D27A" stroke-width="2"/></g>
+    <g fill="#FFFFFF" stroke-width="2.2"><path d="M100 26q5-4 12-4q7 0 12 4q-6 2-12 1q-6 1-12-1z"/><path d="M95 42q8-4 17-4q9 0 17 4q-8 2-17 1q-9 1-17-1z"/><path d="M90 58q11-4 22-4q11 0 22 4q-11 2-22 1q-11 1-22-1z"/></g>
+    <g fill="#FFFFFF" stroke-width="2"><circle cx="20" cy="96" r="3"/><circle cx="146" cy="94" r="3"/></g>
+    <g fill="#FFFFFF" stroke-width="1.8"><circle class="snow" style="animation-delay:-0s" cx="18" cy="14" r="3.2"/><circle class="snow" style="animation-delay:-2.2s" cx="40" cy="12" r="2.6"/><circle class="snow" style="animation-delay:-4.1s" cx="64" cy="16" r="2.6"/><circle class="snow" style="animation-delay:-1.2s" cx="84" cy="12" r="3.2"/><circle class="snow" style="animation-delay:-3.2s" cx="140" cy="14" r="2.6"/><circle class="snow" style="animation-delay:-0.6s" cx="150" cy="26" r="2.6"/><circle class="snow" style="animation-delay:-5s" cx="28" cy="30" r="3.2"/><circle class="snow" style="animation-delay:-2.8s" cx="96" cy="20" r="2.6"/><circle class="snow" style="animation-delay:-4.6s" cx="130" cy="40" r="2.6"/><circle class="snow" style="animation-delay:-1.8s" cx="10" cy="44" r="3.2"/><circle class="snow" style="animation-delay:-0.3s" cx="76" cy="40" r="2.6"/><circle class="snow" style="animation-delay:-3.7s" cx="56" cy="26" r="2.6"/></g>
     <g transform="translate(50 80)"><g class="waddle">
       <ellipse cx="0" cy="0" rx="17" ry="22" fill="#3E3A39"/><ellipse cx="0" cy="5" rx="11" ry="15" fill="#fff" stroke="none"/>
       <circle cx="-5" cy="-9" r="2.2" fill="#fff" stroke="none"/><circle cx="5" cy="-9" r="2.2" fill="#fff" stroke="none"/>
@@ -599,8 +604,9 @@ const ILLUS = {
     </g></svg>`,
   snowmo:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
-    <path d="M72 62L106 24L140 62Z" fill="#B9DAA5"/>
-    <path d="M106 24L95.5 35.5L101.5 33.5L106 39L111 33.5L116.5 35.5Z" fill="#fff"/>
+    <path d="M40 62Q76 44 93 24H107Q124 44 154 62Z" fill="#B9DAA5"/>
+    <path d="M93 24H107Q119 39 141 51L133 55L126 50L118 56L110 51L102 57L94 51L86 56L78 50L70 55L60 51Q78 39 93 24Z" fill="#FFFFFF" stroke-width="2.4"/>
+    <path d="M100 30l-4 12M108 34l3 9M90 36l-4 8" fill="none" stroke="#A8D3E6" stroke-width="1.8"/>
     <path d="M3 62H157V78H3Z" fill="#A8D3E6"/>
     <path d="M84 70q8-3 16 0M118 70q8-3 16 0" fill="none" stroke-width="2.2"/>
     <path d="M3 80Q80 68 157 80V100Q157 117 140 117H20Q3 117 3 100Z" fill="#E5F2F8"/>
@@ -624,6 +630,93 @@ const ILLUS = {
       <g fill="none" stroke-width="2.6"><path class="steam" d="M-9 -6q-5-6 0-12t0-12"/><path class="steam" style="animation-delay:.8s" d="M0 -6q-5-6 0-12t0-12"/><path class="steam" style="animation-delay:1.6s" d="M9 -6q-5-6 0-12t0-12"/></g>
       <path d="M-18 0h36a18 12 0 0 1-36 0z" fill="#F2A497"/>
     </g>
+    </g></svg>`,
+  jingu:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
+    <g transform="translate(124 4)"><g class="float"><path d="M28 12c0-1-.8-1.8-1.8-1.8H21L15 2h-2.4l3 8.2H10.4L8.6 8H7l1.2 4L7 16h1.6l1.8-2.2h5.2l-3 8.2H15l6-8.2h5.2c1 0 1.8-.8 1.8-1.8z" fill="#A8D3E6" stroke-width="2.4"/></g></g>
+    <g class="twinkle"><path d="M18 18l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#F6D27A" stroke-width="2"/></g>
+    <g fill="#fff" stroke-width="1.8"><circle cx="44" cy="14" r="2.5"/><circle cx="148" cy="44" r="2.5"/><circle cx="12" cy="48" r="2.5"/></g>
+    <path d="M3 92Q80 82 157 92V100Q157 117 140 117H20Q3 117 3 100Z" fill="#E5F2F8"/>
+    <circle cx="30" cy="90" r="10" fill="#FFFFFF"/>
+    <circle cx="30" cy="73" r="8" fill="#FFFFFF"/>
+    <path d="M25 66H35V59H25ZM21 66H39" fill="#F6D27A" stroke-width="2.4"/>
+    <path d="M23 80Q30 84 37 80" fill="none" stroke="#F2A497" stroke-width="3.4"/>
+    <g fill="#3E3A39" stroke="none"><circle cx="27" cy="72" r="1.4"/><circle cx="33" cy="72" r="1.4"/></g>
+    <path d="M28 76q2 1.6 4 0" fill="none" stroke-width="1.6"/>
+    <rect x="53" y="44" width="9" height="56" fill="#F2A497"/>
+    <rect x="98" y="44" width="9" height="56" fill="#F2A497"/>
+    <rect x="51" y="94" width="13" height="7" rx="2" fill="#3E3A39"/>
+    <rect x="96" y="94" width="13" height="7" rx="2" fill="#3E3A39"/>
+    <rect x="44" y="55" width="72" height="7" fill="#F2A497"/>
+    <rect x="74" y="43" width="12" height="12" fill="#F6D27A"/>
+    <path d="M32 37Q80 29 128 37L124 45Q80 38 36 45Z" fill="#F2A497"/>
+    <path d="M33 36Q80 23 127 36Q118 29 100 29Q80 27 60 29Q42 29 33 36Z" fill="#FFFFFF"/>
+    </g></svg>`,
+  shop:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
+    <path d="M3 92Q80 82 157 92V100Q157 117 140 117H20Q3 117 3 100Z" fill="#E5F2F8"/>
+    <g class="twinkle"><path d="M24 22l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#F6D27A" stroke-width="2"/></g>
+    <g fill="#fff" stroke-width="1.8"><circle cx="128" cy="20" r="2.5"/><circle cx="142" cy="46" r="2.5"/><circle cx="16" cy="58" r="2.5"/></g>
+    <g class="float">
+      <path d="M56 46Q56 14 70 14Q84 14 84 46" fill="none"/>
+      <g transform="translate(0 9)">
+      <rect x="53" y="30" width="9" height="16" rx="1.5" fill="#F6D27A" stroke-width="2.4"/>
+      <path d="M54 30V24Q54 19 58 17L61 19V30Z" fill="#F2A497" stroke-width="2.4"/>
+      <rect x="70" y="32" width="13" height="18" rx="3" fill="#A8D3E6" stroke-width="2.4"/>
+      <path d="M73 32V27H80V32M76.5 27V22H84" fill="none" stroke-width="2.4"/>
+      </g>
+      <path d="M46 46H94L98 96H42Z" fill="#F2A497"/>
+      <path d="M45 56H95" fill="none" stroke-width="2"/>
+      <path d="M70 68l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#FFFFFF" stroke-width="2"/>
+    </g>
+    <g transform="translate(104 70)">
+      <path d="M2 24V10Q2 4 8 4H16Q20 12 30 14Q42 16 42 24Z" fill="#FFFFFF"/>
+      <path d="M2 24H42V27Q42 29 40 29H4Q2 29 2 27Z" fill="#F6D27A" stroke-width="2.4"/>
+      <path d="M16 4Q14 14 2 16" fill="none" stroke="#F2A497" stroke-width="3"/>
+      <path d="M19 9l-4 3M23 11l-4 3M27 13l-4 3" fill="none" stroke-width="2"/>
+    </g>
+    </g></svg>`,
+  daibutsu:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
+    <circle cx="132" cy="26" r="11" fill="#F6D27A"/>
+    <g class="twinkle"><path d="M24 20l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#F6D27A" stroke-width="2"/></g>
+    <g fill="#fff" stroke-width="1.8"><circle cx="46" cy="30" r="2.5"/><circle cx="112" cy="46" r="2.5"/><circle cx="18" cy="56" r="2.5"/></g>
+    <rect x="55" y="44" width="7" height="20" rx="3.5" fill="#C9C3BD"/>
+    <rect x="98" y="44" width="7" height="20" rx="3.5" fill="#C9C3BD"/>
+    <circle cx="80" cy="30" r="9" fill="#C9C3BD"/>
+    <ellipse cx="80" cy="54" rx="21" ry="23" fill="#C9C3BD"/>
+    <g fill="#3E3A39" stroke="none"><circle cx="72" cy="38" r="1.6"/><circle cx="80" cy="36" r="1.6"/><circle cx="88" cy="38" r="1.6"/><circle cx="76" cy="27" r="1.6"/><circle cx="84" cy="27" r="1.6"/><circle cx="80" cy="47" r="1.6"/></g>
+    <path d="M69 53q4 3 8 0M83 53q4 3 8 0M76 62q4 2 8 0" fill="none" stroke-width="2.2"/>
+    <path d="M4 100Q80 42 156 100Z" fill="#E5F2F8"/>
+    <path d="M30 86q6-3 12 0M112 84q6-3 12 0" fill="none" stroke-width="2"/>
+    <path d="M71 100V92Q80 82 89 92V100" fill="#3E3A39"/>
+    <path d="M3 100H157Q157 117 140 117H20Q3 117 3 100Z" fill="#B9DAA5"/>
+    </g></svg>`,
+  market:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
+    <g transform="translate(110 4) scale(1.5)"><g class="float"><path d="M28 12c0-1-.8-1.8-1.8-1.8H21L15 2h-2.4l3 8.2H10.4L8.6 8H7l1.2 4L7 16h1.6l1.8-2.2h5.2l-3 8.2H15l6-8.2h5.2c1 0 1.8-.8 1.8-1.8z" fill="#A8D3E6" stroke-width="1.6"/></g></g>
+    <path d="M6 16Q55 36 108 20" fill="none" stroke-width="2"/>
+    <g stroke-width="2"><circle class="twinkle" cx="20" cy="23" r="3.6" fill="#F6D27A"/><circle cx="36" cy="28" r="3.6" fill="#F2A497"/><circle class="twinkle" cx="53" cy="30" r="3.6" fill="#B9DAA5"/><circle cx="70" cy="29" r="3.6" fill="#A8D3E6"/><circle class="twinkle" cx="87" cy="26" r="3.6" fill="#F6D27A"/><circle cx="102" cy="22" r="3.6" fill="#F2A497"/></g>
+    <path d="M3 96Q80 88 157 96V100Q157 117 140 117H20Q3 117 3 100Z" fill="#E5F2F8"/>
+    <path d="M14 60L44 40L74 60Z" fill="#C9A27A"/>
+    <path d="M18 58L44 41L70 58Q60 54 50 57Q40 53 30 57Q24 54 18 58Z" fill="#FFFFFF" stroke-width="2.2"/>
+    <rect x="18" y="60" width="52" height="38" fill="#E8CBA6"/>
+    <path d="M14 60H74L70 70H18Z" fill="#F2A497"/>
+    <path d="M27 60L25 70M38 60L37 70M50 60L51 70M62 60L63 70" fill="none" stroke-width="2"/>
+    <path d="M18 70q4.4 5 8.7 0q4.3 5 8.7 0q4.3 5 8.6 0q4.4 5 8.7 0q4.3 5 8.7 0q4.3 5 8.6 0" fill="#F2A497" stroke-width="2"/>
+    <rect x="24" y="78" width="40" height="8" fill="#C9A27A"/>
+    <g transform="translate(36 77)"><path d="M-5 -9H5V-1Q5 1 3 1H-3Q-5 1 -5 -1Z" fill="#F2A497" stroke-width="2"/><path d="M5 -7q4 0 4 3t-4 3" fill="none" stroke-width="2"/></g>
+    <g transform="translate(52 77)"><circle cx="0" cy="-5" r="5" fill="#F6D27A" stroke-width="2"/><path d="M0 -10v-3" fill="none" stroke-width="2"/></g>
+    <path d="M86 66L112 48L138 66Z" fill="#C9A27A"/>
+    <path d="M90 64L112 49L134 64Q125 60 117 63Q109 59 101 63Q95 60 90 64Z" fill="#FFFFFF" stroke-width="2.2"/>
+    <rect x="90" y="66" width="44" height="32" fill="#E8CBA6"/>
+    <path d="M86 66H138L134 75H90Z" fill="#B9DAA5"/>
+    <path d="M99 66L98 75M112 66V75M125 66L126 75" fill="none" stroke-width="2"/>
+    <path d="M90 75q5.5 5 11 0q5.5 5 11 0q5.5 5 11 0q5.5 5 11 0" fill="#B9DAA5" stroke-width="2"/>
+    <rect x="96" y="83" width="32" height="7" fill="#C9A27A"/>
+    <path d="M104 83l4-8 4 8z" fill="#B9DAA5" stroke-width="2"/>
+    <circle cx="120" cy="79" r="4" fill="#F2A497" stroke-width="2"/>
+    <g fill="none" stroke-width="2"><path class="steam" d="M34 64q-3-4 0-8"/><path class="steam" style="animation-delay:.8s" d="M39 64q-3-4 0-8"/></g>
     </g></svg>`,
   hamburg:`<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <rect x="2" y="2" width="156" height="116" rx="22" fill="#FFFFFF"/>
@@ -722,7 +815,7 @@ const DAYS = [
     ]
   },
   {
-    date:'12/26', wd:'六', short:'頭大佛・藻岩山', color:'var(--yellow)', light:'var(--yellow-l)', illus:'ropeway',
+    date:'12/26', wd:'六', short:'頭大佛・藻岩山', color:'var(--yellow)', light:'var(--yellow-l)', illus:'daibutsu',
     title:'頭大佛、湯咖哩、支笏湖、Masále 巧克力、藻岩山景觀晚餐',
     meta:['<span class="pill">包車 10 小時（09:00–19:00）</span>','<span class="pill">晚餐 19:00 已預約</span>'],
     items:[
@@ -737,7 +830,7 @@ const DAYS = [
     ]
   },
   {
-    date:'12/27', wd:'日', short:'市區自由行', color:'var(--green)', light:'var(--green-l)', illus:'free',
+    date:'12/27', wd:'日', short:'市區自由行', color:'var(--green)', light:'var(--green-l)', illus:'shop',
     title:'札幌市區自由活動、牛禪 Norbesa 壽喜燒晚餐',
     meta:['<span class="pill">自由活動</span>','<span class="pill">晚餐 20:00 已預約</span>'],
     items:[
@@ -749,7 +842,7 @@ const DAYS = [
     ]
   },
   {
-    date:'12/28', wd:'一', short:'市區・回程', color:'var(--coral)', light:'var(--coral-l)', illus:'hamburg',
+    date:'12/28', wd:'一', short:'市區・回程', color:'var(--coral)', light:'var(--coral-l)', illus:'jingu',
     title:'北海道神宮、Bit Better 午餐、搭機回台',
     meta:['<span class="pill">回程日</span>','<span class="pill">16:00 起飛</span>'],
     items:[
