@@ -4,10 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-/* Android（Samsung 等）回報的安全區域常是 0，用 viewport-fit=cover 會讓狀態列、導覽列蓋住畫面。
-   只有 iPhone/iPad 保留 cover，其他裝置讓瀏覽器自己把內容放在安全範圍內。 */
-(function(){var ua=navigator.userAgent,ios=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(!ios){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1');document.documentElement.classList.add('no-cover');}})();
+/* Android（Samsung 等）的 PWA 會畫到狀態列、導覽列底下，但回報的安全區域常是 0。
+   量到 0 時，自己補上狀態列和導覽列的高度。iPhone 用系統回報的值。 */
+(function(){
+  var ua=navigator.userAgent;
+  if(!/Android/i.test(ua))return;
+  var root=document.documentElement;
+  function fix(){
+    var p=document.createElement('div');
+    p.style.cssText='position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';
+    document.body.appendChild(p);
+    var cs=getComputedStyle(p),t=parseFloat(cs.paddingTop)||0,b=parseFloat(cs.paddingBottom)||0;
+    p.remove();
+    /* 螢幕高度減掉網頁高度：差很少代表狀態列、導覽列是蓋在網頁上面 */
+    var gap=screen.height-window.innerHeight;
+    root.style.setProperty('--sat',(t>0?t:(gap<=56?30:0))+'px');
+    root.style.setProperty('--sab',(b>0?b:(gap<=20?48:16))+'px');
+  }
+  if(document.body)fix();else document.addEventListener('DOMContentLoaded',fix);
+  window.addEventListener('resize',fix);
+})();
 </script>
 <meta name="color-scheme" content="light">
 <title>札幌旅行｜行程手帳</title>
@@ -32,22 +48,22 @@ if(!ios){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute
   --pop:cubic-bezier(.34,1.56,.64,1);
   color-scheme:light;
   box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  padding-top:var(--sat);
+  padding-bottom:var(--sab);
 }
 *,*::before,*::after{box-sizing:inherit}
-html{background:var(--paper);scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+html{background:var(--paper);scroll-padding-top:calc(var(--sat) + 76px)}
 body{margin:0;background:var(--paper);color:var(--ink);
   font-family:"Huninn","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
   font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:30;background:var(--paper)}
 img,svg{max-width:100%}
-html.no-cover body{padding-bottom:16px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
 
 /* ---------- top bar ---------- */
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:var(--line)}
+.topbar{position:sticky;top:var(--sat);z-index:20;background:var(--paper);border-bottom:var(--line)}
 .topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px}
 .brand{display:flex;align-items:center;gap:6px;font-size:1.05rem;white-space:nowrap;flex:none}
 .brand svg{width:30px;height:30px}
