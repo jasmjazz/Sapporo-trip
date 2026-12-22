@@ -3,15 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Android（Samsung 等）回報的安全區域常是 0，用 viewport-fit=cover 會讓狀態列、導覽列蓋住畫面。
+   只有 iPhone/iPad 保留 cover，其他裝置讓瀏覽器自己把內容放在安全範圍內。 */
+(function(){var ua=navigator.userAgent,ios=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(!ios){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1');document.documentElement.classList.add('no-cover');}})();
+</script>
 <meta name="color-scheme" content="light">
-<title>札幌雪國小旅行｜行程手帳</title>
+<title>札幌旅行｜行程手帳</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFFCF6">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="札幌小旅行">
+<meta name="apple-mobile-web-app-title" content="札幌旅行">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +42,7 @@ body{margin:0;background:var(--paper);color:var(--ink);
   font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
 img,svg{max-width:100%}
+html.no-cover body{padding-bottom:16px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
 
@@ -280,7 +287,7 @@ svg .flake{animation:fall linear infinite}
   <div class="topbar-in">
     <div class="brand">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/><g stroke="#3E3A39" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M20 10v20M11.3 15l17.4 10M11.3 25l17.4-10"/><path d="M17 11.5l3 2.5 3-2.5M17 28.5l3-2.5 3 2.5"/></g></svg>
-      <span>札幌雪國小旅行</span>
+      <span>札幌旅行</span>
     </div>
     <nav class="nav" aria-label="頁面選單">
       <button type="button" data-go="home" class="on">首頁</button>
@@ -328,8 +335,8 @@ svg .flake{animation:fall linear infinite}
 
     <div class="hero-text">
       <span class="place">北海道・札幌</span>
-      <h1>札幌雪國<br>小旅行</h1>
-      <p class="dates">2026 年 12 月 23 日（三）～ 28 日（一）</p>
+      <h1>札幌旅行</h1>
+      <p class="dates">12 月 23 日（三）～ 12 月 28 日（一）</p>
     </div>
 
     <div class="card pack">
@@ -819,7 +826,8 @@ const DAYS = [
     meta:['<span class="pill">自由活動</span>','<span class="pill">晚餐 20:00 已預約</span>'],
     items:[
       {t:'早餐', h:'PAUL 札幌 Stellar Place 店', map:['PAUL 札幌 Stellar Place','PAUL 札幌ステラプレイス店'], d:['札幌站 Stellar Place East 館 1F，從飯店走幾分鐘','8:00 開門，法式麵包店，有可頌、咖啡，可內用或外帶','吃完走到 Sports Depo 光星店約 15 分鐘，10:00 開門']},
-      {t:'10:00', h:'Sports Depo 光星店・買鞋子', map:['Sports Depo 光星店','スポーツデポ 光星店 札幌市東区北9条東4丁目1-10'], d:['札幌市東區北 9 條東 4 丁目 1-10，從飯店走路約 15 分鐘','營業 10:00–21:00，電話 011-721-1565','找 HOKA、ASICS、On 跑鞋','買完走到札幌站對面的東急百貨，約 15 分鐘']},
+      {t:'10:00', h:'Sports Depo 光星店・買鞋子', map:['Sports Depo 光星店','スポーツデポ 光星店 札幌市東区北9条東4丁目1-10'], d:['札幌市東區北 9 條東 4 丁目 1-10，從飯店走路約 15 分鐘','營業 10:00–21:00，電話 011-721-1565','找 HOKA、ASICS、On 跑鞋','買完往東走到 Ario 札幌，約 10 分鐘']},
+      {t:'11:00', h:'#ワークマン女子 Ario 札幌店', map:['ワークマン女子 アリオ札幌店','ワークマン女子 アリオ札幌店 札幌市東区北7条東9丁目2-20'], d:['Ario 札幌 2F，札幌市東區北 7 條東 9 丁目 2-20，女裝為主的 Workman','營業 10:00–21:00，可以刷卡','逛完走空橋到 JR 苗穗站，搭一站回札幌站，再走到對面的東急百貨']},
       {t:'中午', h:'東急百貨 7F・UNIQLO、GU', map:['東急百貨','さっぽろ東急百貨店 札幌市中央区北4条西2丁目1'], d:['札幌市中央區北 4 條西 2 丁目 1，在札幌站對面','7F 一整層是 UNIQLO 和 GU，評論說是北海道貨最齊的 UNIQLO','營業 10:00–20:00','逛完走到 mont-bell 約 5 分鐘']},
       {t:'', h:'mont-bell 札幌赤れんがテラス', map:['mont-bell 札幌赤れんがテラス','モンベル 札幌赤れんがテラス店'], d:['北 2 條西 4 丁目，從札幌站走地下步道約 10 分鐘','地下 1 樓和 1 樓兩層，營業 10:00–21:00','兩層要分開結帳']},
       {t:'下午', h:'狸小路・逛藥妝、買伴手禮', map:['狸小路','サッポロドラッグストアー 狸小路5丁目 札幌市中央区南2条西5丁目23-1'], hl:'<b>札幌藥妝 サツドラ</b><span>5 丁目，營業到 23:00，可免稅，有北海道限定伴手禮</span>', d:['5 丁目還有鶴羽、大國藥妝；3 丁目有松本清、Kokumin，大部分營業到 23:00']},
@@ -974,20 +982,20 @@ function show(i, animate) {
       ['mid','毛衣或刷毛中層'],
       ['glove','手套','可滑手機的款式比較方便'],
       ['hat','毛帽、圍巾或脖圍'],
-      ['socks','厚襪子'],
-      ['boots','防滑雪靴或鞋底冰爪','札幌市區人行道常結冰']
+      ['socks','厚襪子']
     ]],
     ['電子用品', [
-      ['phone','手機與充電線'],
-      ['bank','行動電源','只能放隨身行李，不能託運'],
-      ['plug','充電器','日本插座和台灣一樣，不用轉接頭']
+      ['phone','手機充電線'],
+      ['bank','行動電源','只能放隨身行李，不能託運']
     ]],
     ['日用品', [
       ['kairo','暖暖包'],
       ['lip','護唇膏、乳液','北海道冬天很乾'],
       ['med','常備藥品'],
       ['sun','太陽眼鏡','雪地反光很刺眼'],
-      ['bag','折疊購物袋','裝伴手禮']
+      ['bag','折疊購物袋','裝伴手禮'],
+      ['bottle','保溫瓶'],
+      ['strap','手機掛繩']
     ]]
   ];
   const ALL = GROUPS.flatMap(g => g[1].map(x => x[0]));
